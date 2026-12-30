@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: roadcheck-live
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --omit=dev
+    startCommand: node src/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: FORCE_HTTPS
+        value: "true"
+      - key: IP_HASH_SALT
+        generateValue: true
+      - key: DATA_DIR
+        value: /var/data/roadcheck
+      - key: MERGE_RADIUS_METERS
+        value: "150"
+      - key: DEFAULT_TTL_MINUTES
+        value: "150"
+      - key: MAX_DISLIKES_REMOVE
+        value: "4"
+      - key: MAX_UPLOAD_MB
+        value: "5"
+      - key: SEED_DEMO_PINS
+        value: "false"
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
+    disk:
+      name: roadcheck-data
+      mountPath: /var/data/roadcheck
+      sizeGB: 1

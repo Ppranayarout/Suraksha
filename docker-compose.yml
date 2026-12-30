@@ -1,0 +1,27 @@
+services:
+  roadcheck:
+    build: .
+    container_name: roadcheck-live
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATA_DIR: /app/data
+      TRUST_PROXY: "true"
+      # Set FORCE_HTTPS to "true" once behind Caddy/Nginx/Cloudflare HTTPS
+      FORCE_HTTPS: "false"
+      MERGE_RADIUS_METERS: "150"
+      DEFAULT_TTL_MINUTES: "150"
+      MAX_DISLIKES_REMOVE: "4"
+      MAX_UPLOAD_MB: "5"
+      SEED_DEMO_PINS: "false"
+    volumes:
+      - roadcheck_data:/app/data
+
+volumes:
+  roadcheck_data:
